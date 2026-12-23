@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>GroupKeep 行業應用專頁｜把工地語音、業務回報與排班交代自動列好待辦</title>
+  <meta name="description" content="針對室內設計工班、房仲外勤、診所連鎖門市與個人家庭協調，直接在熟悉的 LINE、Telegram 與公司信箱整理長語音、同步進度並保護私聊隱私。" />
+  <link rel="describedby" type="text/plain" href="llms.txt" title="GroupKeep Product & Pricing Specification for AI Agents" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "團隊成員或合作工班需要下載新 App 或各自付費嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不需要。僅需負責人 1 人訂閱（6 人內選 Buddy Go 每月 NT$990；21 人內含 1 個公司信箱選 Buddy Plus 每月 NT$3,490；最高 51 人含 5 個工作信箱選 Buddy Business 每月 NT$5,999），受邀成員直接在原本的 LINE 或 Telegram 與同一位 Buddy 對話即可。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "支援哪些檔案與語音長度？有哪些明確不支援的系統？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "支援通訊軟體內錄製之語音訊息轉文字（Go 單則最長 5 分鐘、Plus 15 分鐘、Business 30 分鐘）及 30MB 內一般檔案；Plus 與 Business 支援連接專屬工作信箱。明文不支援：Slack、WhatsApp、外部 ERP/CRM/POS 自動直連、軟體程式開發，以及影片或 Telegram 檔案型錄音轉字。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo" aria-label="返回 GroupKeep 首頁">
+        <svg class="brand-ring" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="11.5" stroke="#F5D847" stroke-width="5.5" stroke-dasharray="6 2.2"/>
+          <circle cx="16" cy="16" r="9" stroke="#F5D847" stroke-width="2.5"/>
+        </svg>
+        <span>GROUPKEEP</span>
+      </a>
+
+      <nav class="nav-links" aria-label="子頁導覽">
+        <a href="index.html" class="nav-item">← 返回首頁總覽</a>
+        <a href="compare-vs-individual-ai.html" class="nav-item">與個人 AI 費用比較</a>
+        <a href="index.html#plans" class="nav-item">人數費用試算</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a id="subpage-trial-cta" href="index.html?plan=plus#plans" class="btn btn-ink btn-sm">免費試用首月</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scene Switcher Bar (Supports all 4 Mega-Menu Industry Links seamlessly!) -->
+    <div style="background:var(--white);border-bottom:1px solid var(--line);padding:12px 0;">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span style="font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;">切換行業情境預覽：</span>
+        <a href="for-interior-design.html" data-scene-tab="interior" class="mailbox-seg-btn active">室內設計與工班</a>
+        <a href="for-interior-design.html?scene=realestate" data-scene-tab="realestate" class="mailbox-seg-btn">房仲與外勤業務</a>
+        <a href="for-interior-design.html?scene=clinic" data-scene-tab="clinic" class="mailbox-seg-btn">診所與連鎖門市</a>
+        <a href="for-interior-design.html?scene=family" data-scene-tab="family" class="mailbox-seg-btn">個人與家庭協調</a>
+      </div>
+    </div>
+
+    <section class="hero-section">
+      <div class="subpage-diagonal"></div>
+      <div class="container hero-grid">
+        <div>
+          <div id="sc-badge" class="eyebrow-pill">室內設計與工程方案</div>
+          <h1 id="sc-title" class="hero-title">工地語音與改圖交代<br/>不再淹沒在訊息海裡</h1>
+          <p id="sc-sub" class="hero-subtitle">師傅免下載新軟體，在原本的 LINE 與公司信箱自動列好待辦（以下為虛構去識別化示範情境）。</p>
+          <div class="hero-ctas">
+            <a id="sc-plan-btn" href="index.html?plan=plus#plans" class="btn btn-ink btn-lg">依團隊人數試算並免費試用</a>
+            <a href="compare-vs-individual-ai.html" class="btn btn-outline btn-lg">查看省下 75% 費用對照</a>
+          </div>
+
+          <div class="horiz-timeline" role="tablist" aria-label="一日三段工作流示範">
+            <button type="button" class="ht-step active" data-step-idx="0" id="ht-btn-0">09:30 早會語音</button>
+            <span class="ht-line"></span>
+            <button type="button" class="ht-step" data-step-idx="1" id="ht-btn-1">15:00 信箱報價</button>
+            <span class="ht-line"></span>
+            <button type="button" class="ht-step" data-step-idx="2" id="ht-btn-2">23:00 記憶歸檔</button>
+          </div>
+          <p id="ht-desc" style="margin-top:14px;font-size:14.5px;color:var(--ink-soft);font-weight:600;background:rgba(255,254,249,0.88);padding:12px 16px;border-radius:12px;border:1px solid var(--line);"></p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;max-width:440px;margin:0 auto;width:100%;">
+          <div style="background:var(--white);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow-card);">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span id="sc-voice-tag" style="background:var(--yellow-pale);font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:999px;">現場語音 · 示範</span>
+              <span style="font-family:monospace;font-weight:800;font-size:13px;">▶ 00:48</span>
+            </div>
+            <div id="sc-voice-quote" style="font-size:14px;color:var(--muted);">「水電那邊客廳插座幫我往右移 15 公分，另外石材廠商寄來的新報價單請對照昨天屋主改的尺寸…」</div>
+          </div>
+
+          <div style="background:var(--white);border:1.5px solid var(--ink);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow-card);">
+            <div id="sc-card-title" style="font-weight:900;font-size:16px;margin-bottom:14px;">Buddy 自動整理今日待辦（示範）</div>
+            <div id="sc-tasks" style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;font-weight:700;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GEO High-Fact-Density Structured FAQ Section -->
+    <section style="padding:56px 0 76px;background:var(--white);border-top:1px solid var(--line);">
+      <div class="container" style="max-width:860px;">
+        <h2 class="section-title" style="text-align:left;margin-bottom:24px;">採購前必讀：真實配額與支援邊界問答</h2>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div style="padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--cream);">
+            <div style="font-weight:800;font-size:16px;margin-bottom:8px;">Q1：合作師傅、外勤同事或家人需要下載新 App 或各自註冊付費嗎？</div>
+            <div style="font-size:14.5px;color:var(--muted);">不需要。僅需負責人 1 人訂閱（6 人內選 Buddy Go 每月 NT$990；21 人內含 1 個公司信箱選 Buddy Plus 每月 NT$3,490；最高 51 人含 5 個工作信箱選 Buddy Business 每月 NT$5,999），受邀成員直接在原本的 LINE 或 Telegram 與同一位 Buddy 私訊回報即可，免額外付費，且各自私聊原文隔離不外流。</div>
+          </div>
+          <div style="padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--cream);">
+            <div style="font-weight:800;font-size:16px;margin-bottom:8px;">Q2：支援哪些語音長度與信箱？有哪些系統明確不支援？</div>
+            <div style="font-size:14.5px;color:var(--muted);">支援通訊軟體內錄製之語音訊息轉文字（Go 單則最長 5 分鐘、Plus 15 分鐘、Business 30 分鐘）及 30MB 內一般檔案；Plus（1 個信箱）與 Business（最多 5 個信箱）支援專屬員工工作信箱。<strong>明文不支援：</strong>Slack、WhatsApp、AutoCAD 繪圖、外部 ERP/CRM/POS 自動直連與軟體程式開發；LINE 群組目前為部分功能支援，影片及 Telegram 檔案型錄音未支援。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>玩鉐科技股份有限公司</strong> · 統一編號 82766299 · 臺中市西屯區市政北二路 238 號 10 樓之 1</div>
+      <div class="footer-links">
+        <a href="index.html">返回首頁</a>
+        <a href="compare-vs-individual-ai.html">與個人 AI 比較</a>
+        <a href="llms.txt">AI 規格檔 (llms.txt)</a>
+        <a href="mailto:service@groupkeep.ai">service@groupkeep.ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SCENES = {
+      interior: {
+        badge: '室內設計與工程方案',
+        title: '工地語音與改圖交代<br/>不再淹沒在訊息海裡',
+        sub: '師傅免下載新軟體，在原本的 LINE 與公司信箱自動列好待辦（虛構去識別化示範情境）。',
+        planUrl: 'index.html?plan=plus#plans',
+        voiceTag: '工地現場語音 · 示範',
+        quote: '「水電那邊客廳插座幫我往右移 15 公分，另外石材廠商寄來的新報價單請對照昨天屋主改的尺寸…」',
+        cardTitle: '工班今日待辦（示範）',
+        tasks: ['✓ 客廳插座右移 15cm（水電確認）', '✓ 核對石材廠商新版信箱報價單', '✓ 週五現場尺寸複核提醒'],
+        steps: [
+          { label: '09:30 早會語音', desc: '工地現場錄音交代水電木工，自動轉成條列重點與負責人，師傅不必重聽整段長音檔。' },
+          { label: '15:00 信箱報價', desc: '建材廠商寄達公司信箱（Plus / Business 方案）之報價單自動細讀，與屋主口頭變更對齊。' },
+          { label: '23:00 記憶歸檔', desc: '每晚執行 Dream 記憶整理，下個月隨時在對話中追問確認過的石材型號與交期。' }
+        ]
+      },
+      realestate: {
+        badge: '房仲與外勤業務方案',
+        title: '客戶連改三次買屋條件<br/>開車語音即刻比對現有物件',
+        sub: '外勤空檔發一段語音就能更新客戶需求，團隊私下回報進度、共享最新成交條件（虛構示範情境）。',
+        planUrl: 'index.html?plan=plus#plans',
+        voiceTag: '帶看空檔語音 · 示範',
+        quote: '「林先生預算拉到 1,800 萬但車位變必要條件，幫我從這三間挑符合的，並提醒同事補捷運步行時間…」',
+        cardTitle: '帶看篩選與分工（示範）',
+        tasks: ['✓ 排除無車位與兩房物件，鎖定 C 屋', '✓ 待同事補齊捷運步行分鐘數', '✓ 產生短句回覆草稿供主管確認'],
+        steps: [
+          { label: '10:30 帶看語音', desc: '客戶臨時改預算與車位條件，外勤業務直接用語音交代，Buddy 自動對照既有物件規格。' },
+          { label: '14:30 跨人協作', desc: '產品與業務同事各自私訊 Buddy 補齊車位與交期資訊，私聊隔離、只同步獲准共享的工作進度。' },
+          { label: '23:00 記憶歸檔', desc: '每晚 Dream 自動整理每位客戶的條件演變，隔週接手不必重翻數百則聊天紀錄。' }
+        ]
+      },
+      clinic: {
+        badge: '診所排班與連鎖門市方案',
+        title: '早晚班交接與叫貨提醒<br/>跨班別零斷層對齊',
+        sub: '櫃檯與門市人員用原本熟悉的通訊軟體回報一句，自動彙整交班重點與耗材補貨清單（虛構示範情境）。',
+        planUrl: 'index.html?plan=plus#plans',
+        voiceTag: '門市交班回報 · 示範',
+        quote: '「晚班注意三診耗材剩兩盒已通知廠商寄報價到信箱，另外明天早班兩位同仁調班已確認…」',
+        cardTitle: '跨班交接摘要（示範）',
+        tasks: ['✓ 三診耗材補貨單與信箱報價核對', '✓ 明日早班調班名單提醒', '✓ 每週固定盤點定期提醒（每人 10 項）'],
+        steps: [
+          { label: '08:30 開店交接', desc: '早班開工即收到昨晚未完事項與今日排班異動摘要，不必逐一往前滑群組訊息。' },
+          { label: '16:00 廠商書信', desc: '供應商寄到專屬工作信箱的出貨與報價通知自動細讀，重要回信經店長確認後寄出。' },
+          { label: '23:00 記憶歸檔', desc: '每晚 Dream 彙整各班別回報事項，保留長期營運脈絡且不公開員工私人對話。' }
+        ]
+      },
+      family: {
+        badge: '個人工作與家庭協調方案',
+        title: '接送長輩、聚餐與工作行程<br/>一人訂閱全家輕鬆同步',
+        sub: '適合 1 至 6 人日常使用（Buddy Go 每月 NT$990），各自跟 Buddy 私聊安排時間，自動推算緩衝不撞期（虛構示範情境）。',
+        planUrl: 'index.html?plan=go#plans',
+        voiceTag: '家人行程協調 · 示範',
+        quote: '「媽媽五點前要到家上班、回程開車要 90 分鐘，幫我們算下午展覽改幾點場次才來得及…」',
+        cardTitle: '家庭行程推算（示範）',
+        tasks: ['✓ 建議改訂 14:00–15:00 展覽場次', '✓ 預估 16:30 到家（符合 17:00 前要求）', '✓ 預留長輩午餐後步行休息緩衝'],
+        steps: [
+          { label: '09:00 個人待辦', desc: '整合個人工作提醒與家庭代辦事項，Buddy Go 每人支援 5 項定期提醒。' },
+          { label: '13:00 家人私訊', desc: '伴侶或家人各自用 LINE / Telegram 私訊更新時間限制，Buddy 自動算出不衝突的安排建議。' },
+          { label: '23:00 記憶歸檔', desc: '記住家人習慣與重要日程脈絡，同時嚴格隔離每個人與 Buddy 的私聊內容。' }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const key = SCENES[params.get('scene')] ? params.get('scene') : 'interior';
+    const data = SCENES[key];
+    let stepIdx = 0;
+
+    document.querySelectorAll('[data-scene-tab]').forEach((el) => {
+      el.classList.toggle('active', el.getAttribute('data-scene-tab') === key);
+    });
+
+    document.getElementById('sc-badge').textContent = data.badge;
+    document.getElementById('sc-title').innerHTML = data.title;
+    document.getElementById('sc-sub').textContent = data.sub;
+    document.getElementById('sc-plan-btn').setAttribute('href', data.planUrl);
+    document.getElementById('subpage-trial-cta').setAttribute('href', data.planUrl);
+    document.getElementById('sc-voice-tag').textContent = data.voiceTag;
+    document.getElementById('sc-voice-quote').textContent = data.quote;
+    document.getElementById('sc-card-title').textContent = data.cardTitle;
+    document.getElementById('sc-tasks').innerHTML = data.tasks
+      .map((t) => `<div style="display:flex;align-items:center;gap:8px;"><span class="chk-badge">✓</span><span>${t.replace(/^✓\s*/, '')}</span></div>`)
+      .join('');
+
+    function renderStep(i) {
+      stepIdx = i;
+      data.steps.forEach((s, idx) => {
+        const btn = document.getElementById(`ht-btn-${idx}`);
+        btn.textContent = s.label;
+        btn.classList.toggle('active', idx === stepIdx);
+      });
+      document.getElementById('ht-desc').textContent = data.steps[stepIdx].desc;
+    }
+
+    [0, 1, 2].forEach((idx) => {
+      document.getElementById(`ht-btn-${idx}`).addEventListener('click', () => renderStep(idx));
+    });
+    renderStep(0);
+  </script>
+</body>
+</html>
