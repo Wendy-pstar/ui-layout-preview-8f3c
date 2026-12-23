@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nameEl.textContent = 'Buddy Go（本人＋最多 5 位夥伴）';
       priceEl.textContent = 'NT$990';
       avgEl.textContent = `平均每人 NT$${Math.round(990 / count)}`;
-      noteEl.textContent = '由 GroupKeep 直接提供日常模型額度（免自備外部訂閱），支援單則 5 分鐘語音轉文字、3 個群組與每晚 Dream 自動整理工作記憶。';
+      noteEl.textContent = '由 GroupKeep 直接提供日常額度（免自備外部訂閱），支援單則 5 分鐘語音轉字、3 個群組與每晚自動整理記憶。';
     }
 
     syncModalPlanUI();

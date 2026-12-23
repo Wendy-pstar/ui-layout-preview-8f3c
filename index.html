@@ -8,7 +8,7 @@
   <title>GroupKeep Buddy｜就在常用通訊軟體裡，讓每件交代真落地</title>
   <meta name="description" content="免下載新 App，直接在 LINE 與 Telegram 串聯對話、長語音與公司信箱，自動記住工作脈絡、推進團隊待辦。1 人訂閱最多邀 5 至 50 位夥伴共用。" />
   <link rel="describedby" type="text/plain" href="llms.txt" title="GroupKeep Product & Pricing Specification for AI Agents" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261223e" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -72,7 +72,7 @@
     <!-- Floating 3-Column Mega-Menu (Matches 02_megamenu_zh.jpg) -->
     <div id="mega-menu" class="mega-dropdown" role="region" aria-label="適用情境與行業選單">
       <div class="mega-grid">
-        <!-- Col 1: By Daily Pain Points -->
+        <!-- Col 1: By Daily Pain Points (Real concise human copy, zero fake loading bars!) -->
         <div class="mega-col-divider">
           <div class="mega-heading">依日常痛點</div>
           <div class="mega-pain-list">
@@ -80,28 +80,35 @@
               <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4" stroke-linecap="round"/></svg>
               <div style="flex:1;">
                 <div class="mega-pain-title">長語音秒轉重點</div>
-                <div class="sk-bar" style="width:78%;"></div>
+                <div class="mega-pain-sub">開會不方便聽也能一眼抓出待辦</div>
               </div>
             </a>
-            <a href="#workflow" class="mega-pain-item">
+            <a href="#bento" class="mega-pain-item">
+              <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8" stroke-linecap="round"/></svg>
+              <div style="flex:1;">
+                <div class="mega-pain-title">免狂滑秒找舊資料</div>
+                <div class="mega-pain-sub">直接問一句，馬上調出過往紀錄</div>
+              </div>
+            </a>
+            <a href="#bento" class="mega-pain-item">
+              <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9l-6-6z"/><path d="M14 3v6h6M8 13h8M8 17h5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div style="flex:1;">
+                <div class="mega-pain-title">文件草稿改到定稿</div>
+                <div class="mega-pain-sub">雙語改寫與簡報，對話就能定案</div>
+              </div>
+            </a>
+            <a href="#bento" class="mega-pain-item">
               <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.3 2.3 4.7-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div style="flex:1;">
-                <div class="mega-pain-title">多人回報兜分工</div>
-                <div class="sk-bar" style="width:72%;"></div>
+                <div class="mega-pain-title">跨人協調主動追進度</div>
+                <div class="mega-pain-sub">分別轉達、主動跟催並彙整回覆</div>
               </div>
             </a>
             <a href="#bento" class="mega-pain-item">
               <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <div style="flex:1;">
-                <div class="mega-pain-title">公司信箱細讀</div>
-                <div class="sk-bar" style="width:68%;"></div>
-              </div>
-            </a>
-            <a href="#workflow" class="mega-pain-item">
-              <svg class="mega-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1.5"/><path d="M5 9v10a1.5 1.5 0 001.5 1.5h11A1.5 1.5 0 0019 19V9M10 13h4" stroke-linecap="round"/></svg>
-              <div style="flex:1;">
-                <div class="mega-pain-title">夜間記憶歸檔</div>
-                <div class="sk-bar" style="width:75%;"></div>
+                <div class="mega-pain-title">公司信箱重點細讀</div>
+                <div class="mega-pain-sub">串聯外部來信與內部交辦（Plus+）</div>
               </div>
             </a>
           </div>
@@ -135,16 +142,14 @@
           <div class="mega-heading">買前客觀評估</div>
           <div class="mega-eval-card">
             <div>
-              <div class="mega-eval-title">共用 Buddy vs 個人 AI</div>
-              <span class="mega-save-badge">省下 75% 費用</span>
-              <div class="mega-eval-bars">
-                <div class="sk-bar" style="width:92%;"></div>
-                <div class="sk-bar" style="width:84%;"></div>
-                <div class="sk-bar" style="width:66%;"></div>
-              </div>
+              <div class="mega-eval-title">團隊 AI 訂閱省錢試算</div>
+              <span class="mega-save-badge">最高省 75% 月費</span>
+              <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 18px;">
+                勾選團隊現有對話 AI 或語音工具，1 秒算出改用共用 Buddy 能省多少。
+              </p>
             </div>
             <a href="compare-vs-individual-ai.html" class="mega-eval-cta">
-              <span>每人每月 NT$165 起</span>
+              <span>勾選現有工具，算算省多少</span>
               <span>→</span>
             </a>
           </div>
@@ -168,7 +173,7 @@
             讓每件交代，真落地
           </h1>
           <p class="hero-subtitle">
-            串聯對話、長語音與公司信箱，自動記住脈絡、推進待辦。
+            串聯對話、語音與公司信箱，自動記住脈絡、推進待辦。
           </p>
           <div class="hero-ctas">
             <button type="button" onclick="openTrialModal()" class="btn btn-ink btn-lg">免費試用首月</button>
@@ -176,7 +181,7 @@
           </div>
           <div class="trust-row">
             <span class="chk-badge" aria-hidden="true">✓</span>
-            <span>1 人訂閱，Go 邀 5 人 ／ Plus 邀 20 人 ／ Business 最高 50 人共用</span>
+            <span>1 人訂閱，最多可邀 5 ／ 20 ／ 50 位夥伴共用</span>
           </div>
         </div>
 
@@ -311,67 +316,111 @@
       </div>
     </section>
 
-    <!-- ==================== BENTO 3-CARD CORE DIFFERENCES (Matches 04_bento_pricing_zh.jpg) ==================== -->
+    <!-- ==================== BENTO 3x2 SIX-CARD PAIN-TO-VALUE GRID ==================== -->
     <section id="bento" class="bento-section">
       <div class="container">
         <div class="bento-grid">
           <!-- Card 1: Voice to Checklist -->
           <article class="bento-card">
-            <h2 class="bento-title">語音秒轉待辦清單</h2>
-            <div class="bento-visual">
-              <div class="mini-pill-card">
-                <span style="width:24px;height:24px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:10px;">▶</span>
+            <h2 class="bento-title">長語音秒轉待辦清單</h2>
+            <div class="bento-visual" style="gap:10px;">
+              <div class="mini-pill-card" style="white-space:nowrap;padding:9px 12px;">
+                <span style="width:22px;height:22px;border-radius:50%;background:var(--yellow);display:inline-flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;">▶</span>
                 <span>01:42</span>
-                <span style="letter-spacing:1px;font-weight:900;">||||||||</span>
+                <span style="letter-spacing:1px;font-weight:900;">||||||</span>
               </div>
               <span style="color:var(--muted);font-weight:700;">→</span>
-              <div class="bento-checks">
-                <div class="bento-check-row"><span class="chk-badge">✓</span><div class="sk-bar" style="flex:1;"></div></div>
-                <div class="bento-check-row"><span class="chk-badge">✓</span><div class="sk-bar" style="width:72%;"></div></div>
-                <div class="bento-check-row"><span class="chk-badge">✓</span><div class="sk-bar" style="width:84%;"></div></div>
+              <div class="bento-checks" style="width:auto;">
+                <div class="bento-check-row" style="white-space:nowrap;"><span class="chk-badge">✓</span><span style="font-size:12.5px;font-weight:800;">確認報價期限</span></div>
+                <div class="bento-check-row" style="white-space:nowrap;"><span class="chk-badge">✓</span><span style="font-size:12.5px;font-weight:800;">週五現場驗收</span></div>
               </div>
             </div>
+            <div class="bento-caption">開會或外勤不方便戴耳機，瞄一眼就抓出重點<span class="nowrap">（示範）</span></div>
           </article>
 
-          <!-- Card 2: Cross Messaging & Work Email -->
+          <!-- Card 2: Instant Past Data Lookup without Endless Scrolling -->
           <article class="bento-card">
-            <h2 class="bento-title">跨通訊與公司信箱</h2>
-            <div class="bento-visual">
-              <div style="display:flex;flex-direction:column;gap:10px;">
-                <div class="mini-pill-card">
-                  <span style="width:10px;height:10px;border-radius:50%;background:#3B823E;"></span>
+            <h2 class="bento-title">免往上狂滑，問一句秒找舊資料</h2>
+            <div class="bento-stack">
+              <div class="bento-quote-pill">「上次確認的報價與交期是哪一天？」</div>
+              <span class="bento-arrow-down">↓</span>
+              <div class="bento-tag-row">
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>已調出 11/18 定案明細與檔案</span>
+              </div>
+            </div>
+            <div class="bento-caption">不用在百則洗版訊息裡大海撈針，直接問就幫你找出來</div>
+          </article>
+
+          <!-- Card 3 (NEW #5!): One Sentence from Draft to Final Document -->
+          <article class="bento-card">
+            <h2 class="bento-title">一句話，文件從草稿改到定稿</h2>
+            <div class="bento-stack">
+              <div class="bento-quote-pill">「把這份企劃改成中泰雙語，再整理成簡報」</div>
+              <span class="bento-arrow-down">↓</span>
+              <div class="bento-tag-row">
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>雙語改寫</span>
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>簡報架構</span>
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>對話定稿</span>
+              </div>
+            </div>
+            <div class="bento-caption">免從空白頁開始，在聊天室邊聊邊改就能定案<span class="nowrap">（示範）</span></div>
+          </article>
+
+          <!-- Card 4 (Refined #6!): Delegate Once, Coordinate & Proactively Track Progress -->
+          <article class="bento-card">
+            <h2 class="bento-title">交代一次，協調到位並主動追進度</h2>
+            <div class="bento-stack">
+              <div class="bento-quote-pill">「請營運確認流程，整理後同步給業務與行銷」</div>
+              <span class="bento-arrow-down">↓</span>
+              <div class="bento-tag-row">
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>跨語轉達</span>
+                <span class="bento-result-chip" style="background:var(--yellow-pale);border-color:#E5CA45;"><span class="chk-badge">✓</span>主動追進度</span>
+                <span class="bento-result-chip"><span class="chk-badge">✓</span>彙整回報</span>
+              </div>
+            </div>
+            <div class="bento-caption">免當傳聲筒，未回覆還會主動跟進直到收齊<span class="nowrap">（示範）</span></div>
+          </article>
+
+          <!-- Card 5: Cross Messaging & Work Email Auto-Memory -->
+          <article class="bento-card">
+            <h2 class="bento-title">對話與公司信箱，重點自動記住</h2>
+            <div class="bento-visual" style="gap:10px;">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="mini-pill-card" style="white-space:nowrap;padding:8px 12px;font-size:12.5px;">
+                  <span style="width:9px;height:9px;border-radius:50%;background:#3B823E;flex-shrink:0;"></span>
                   <span>LINE / TG</span>
                 </div>
-                <div class="mini-pill-card">
+                <div class="mini-pill-card" style="white-space:nowrap;padding:8px 12px;font-size:12.5px;">
                   <span>✉</span>
                   <span>公司信箱 (Plus+)</span>
                 </div>
               </div>
               <span style="color:var(--muted);font-weight:700;">→</span>
-              <div class="bento-archive-box">
-                <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:2px;">每晚自動記憶歸檔</div>
-                <div style="font-size:21px;font-weight:900;">Dream</div>
+              <div class="bento-archive-box" style="padding:12px 14px;white-space:nowrap;">
+                <div style="font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px;">每晚自動歸檔</div>
+                <div style="font-size:15.5px;font-weight:900;">進度不漏接</div>
               </div>
             </div>
+            <div class="bento-caption">串聯外部廠商來信與內部口頭交辦，隔週追問不必重講</div>
           </article>
 
-          <!-- Card 3: Save 75% Bar Chart -->
+          <!-- Card 6: Save 75% Bar Chart Anchor -->
           <article class="bento-card">
             <h2 class="bento-title">比各自買省下 75%</h2>
-            <div class="bar-chart-wrap" aria-label="6人各自買個人AI約NT$3,900，共用Buddy Go僅NT$990">
+            <div class="bar-chart-wrap" style="height:132px;" aria-label="6人各自買個人AI約NT$3,900，共用Buddy Go僅NT$990">
               <div class="bar-col">
-                <span style="font-size:12.5px;font-weight:700;color:var(--muted);">NT$3,900</span>
-                <div class="bar-tall-grey"></div>
+                <span style="font-size:12px;font-weight:700;color:var(--muted);">NT$3,900</span>
+                <div class="bar-tall-grey" style="height:84px;width:48px;"></div>
               </div>
               <div class="bar-col">
                 <span class="price-tag-dark">NT$990</span>
-                <div class="bar-short-yellow"></div>
+                <div class="bar-short-yellow" style="width:48px;"></div>
               </div>
               <div class="bar-col" style="justify-content:flex-end;">
-                <span class="per-person-tag">每人 $165</span>
+                <span class="per-person-tag" style="white-space:nowrap;">每人 $165</span>
               </div>
             </div>
-            <div style="text-align:center;font-size:12px;color:var(--muted);margin-top:10px;">以 6 人共用 Buddy Go 對比 6 個約 NT$650/月個人帳號試算（2026/12 基準）</div>
+            <div class="bento-caption">以 6 人共用 Buddy Go 對比 6 個約 NT$650/月個人帳號試算（2026/12 基準）</div>
           </article>
         </div>
       </div>
@@ -467,9 +516,9 @@
             <thead>
               <tr>
                 <th>比較項目</th>
-                <th>Buddy Go（NT$990/月）</th>
-                <th>Buddy Plus（NT$3,490/月）</th>
-                <th>Buddy Business（NT$5,999/月）</th>
+                <th>Buddy Go<br/><span class="nowrap">NT$990 / 月</span></th>
+                <th>Buddy Plus<br/><span class="nowrap">NT$3,490 / 月</span></th>
+                <th>Buddy Business<br/><span class="nowrap">NT$5,999 / 月</span></th>
               </tr>
             </thead>
             <tbody>
@@ -477,25 +526,25 @@
                 <th>共用人數上限</th>
                 <td>本人＋最多 5 位受邀成員</td>
                 <td>本人＋最多 20 位受邀成員</td>
-                <td>本人＋最多 50 位受邀成員（1 人也可選）</td>
+                <td>本人＋最多 50 位受邀成員<span class="nowrap">（1 人也可選）</span></td>
               </tr>
               <tr>
                 <th>AI 額度來源</th>
-                <td>GroupKeep 提供（可加購 NT$990 補充包，12 個月有效）</td>
-                <td>GroupKeep 提供高頻團隊額度（可加購 NT$990 補充包）</td>
-                <td>連接購買者自備之 ChatGPT 訂閱額度（外部訂閱費另計含首月）</td>
+                <td>GroupKeep 提供額度（可加購 NT$990 補充包，<span class="nowrap">效期 12 個月）</span></td>
+                <td>GroupKeep 提供高頻團隊額度（可加購 <span class="nowrap">NT$990 補充包）</span></td>
+                <td>連接購買者自備 ChatGPT 訂閱額度<span class="nowrap">（外部訂閱費另計）</span></td>
               </tr>
               <tr>
                 <th>員工工作信箱</th>
                 <td>未包含</td>
-                <td>1 個信箱（每日細讀 40 封、同寄件人 5 封；每日寄 15 封；10 組簽名檔）</td>
-                <td>最多 5 個信箱（每信箱細讀 60 封、同寄件人 10 封；每日寄 100 封）</td>
+                <td>1 個信箱（每日細讀 40 封、同寄件人 5 封；每日寄 15 封；<span class="nowrap">10 組簽名檔）</span></td>
+                <td>最多 5 個信箱（每信箱細讀 60 封、同寄件人 10 封；<span class="nowrap">每日寄 100 封）</span></td>
               </tr>
               <tr>
                 <th>群組與語音轉文字</th>
-                <td>3 個群組 · 單則語音最長 5 分鐘</td>
-                <td>10 個群組 · 單則語音最長 15 分鐘</td>
-                <td>30 個群組 · 單則語音最長 30 分鐘</td>
+                <td>3 個群組 · <span class="nowrap">單則語音 5 分鐘</span></td>
+                <td>10 個群組 · <span class="nowrap">單則語音 15 分鐘</span></td>
+                <td>30 個群組 · <span class="nowrap">單則語音 30 分鐘</span></td>
               </tr>
               <tr>
                 <th>定期提醒與預約</th>

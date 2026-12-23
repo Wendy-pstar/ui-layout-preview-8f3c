@@ -5,115 +5,565 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
   <meta name="googlebot" content="noindex, nofollow" />
-  <title>共用一位 GroupKeep Buddy vs 各自購買個人 AI 帳號｜團隊費用與記憶架構比較</title>
-  <meta name="description" content="以 6 人與 21 人團隊透明試算：共用一位 GroupKeep Buddy 每人每月 NT$165 起，比各自買個人 AI 帳號省下約 75% 費用，並具備跨成員工作記憶與私聊隔離。" />
+  <title>團隊 AI 訂閱省錢試算｜共用 GroupKeep Buddy vs 各自買個人 AI 工具</title>
+  <meta name="description" content="勾選團隊目前訂閱的個人對話 AI、企業按人頭 AI 或語音轉逐字稿工具，即時試算改用 GroupKeep 共用 Buddy 每月與每年可省下的真實費用與適用邊界。" />
   <link rel="describedby" type="text/plain" href="llms.txt" title="GroupKeep Product & Pricing Specification for AI Agents" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261223e" />
+  <style>
+    .calc-shell {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 36px 40px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 44px;
+    }
+    .tool-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .tool-check-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1.5px solid var(--line);
+      background: var(--cream);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .tool-check-card:hover {
+      border-color: #A8A596;
+    }
+    .tool-check-card.is-checked {
+      background: var(--white);
+      border-color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+    .tool-check-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tool-box-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1.5px solid #B6B3A4;
+      background: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .tool-check-card.is-checked .tool-box-indicator {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--white);
+    }
+    .tool-price-tag {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: var(--ink);
+    }
+    .calc-compare-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid #ECE9DD;
+      align-items: stretch;
+    }
+    .old-cost-panel {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .new-cost-panel {
+      background:
+        radial-gradient(circle at 90% 100%, rgba(245, 216, 71, 0.32) 0%, transparent 58%),
+        #E6EFE2;
+      border: 1.5px solid #C5D4BE;
+      border-radius: 20px;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .honest-tip-bar {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #F7F4E8;
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .tool-pills-grid,
+      .calc-compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-shell {
+        padding: 24px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- ==================== UNIFIED STICKY NAVBAR & MEGA MENU ==================== -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="index.html" class="brand-logo" aria-label="返回 GroupKeep 首頁">
+      <a href="index.html" class="brand-logo">
         <svg class="brand-ring" viewBox="0 0 32 32" fill="none">
           <circle cx="16" cy="16" r="11.5" stroke="#F5D847" stroke-width="5.5" stroke-dasharray="6 2.2"/>
           <circle cx="16" cy="16" r="9" stroke="#F5D847" stroke-width="2.5"/>
         </svg>
         <span>GROUPKEEP</span>
       </a>
-
-      <nav class="nav-links" aria-label="比較頁導覽">
-        <a href="index.html" class="nav-item">← 返回首頁總覽</a>
-        <a href="for-interior-design.html" class="nav-item">行業應用專頁</a>
-        <a href="index.html#plans" class="nav-item">人數滑桿試算</a>
+      <nav class="nav-links" aria-label="主導覽選單">
+        <button type="button" id="mega-trigger" class="nav-item is-active" aria-expanded="false" aria-controls="mega-menu">
+          <span>適用情境</span>
+          <svg class="nav-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6l4 4 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="index.html#workflow" class="nav-item">運作方式</a>
+        <a href="index.html#plans" class="nav-item">費用試算</a>
       </nav>
-
       <div class="nav-actions">
-        <a href="index.html#plans" class="btn btn-ink btn-sm">免費試用首月</a>
+        <div class="lang-group">
+          <span class="lang-pill active">繁中</span>
+          <span class="lang-pill">ไทย</span>
+          <span class="lang-pill">EN</span>
+        </div>
+        <button type="button" onclick="openTrialModal()" class="btn btn-ink btn-sm">免費試用</button>
+        <a href="https://groupkeep.ai/console/login?lang=zh-TW" class="btn btn-yellow btn-sm">登入</a>
+      </div>
+    </div>
+
+    <div id="mega-menu" class="mega-dropdown" role="region" aria-label="適用情境與行業選單">
+      <div class="mega-grid">
+        <div class="mega-col-divider">
+          <div class="mega-heading">依日常痛點</div>
+          <div class="mega-pain-list">
+            <a href="index.html#bento" class="mega-pain-item"><div style="flex:1;"><div class="mega-pain-title">長語音秒轉重點</div><div class="mega-pain-sub">開會不方便聽也能一眼抓出待辦</div></div></a>
+            <a href="index.html#bento" class="mega-pain-item"><div style="flex:1;"><div class="mega-pain-title">免狂滑秒找舊資料</div><div class="mega-pain-sub">直接問一句，馬上調出過往紀錄</div></div></a>
+            <a href="index.html#bento" class="mega-pain-item"><div style="flex:1;"><div class="mega-pain-title">跨人協調主動追進度</div><div class="mega-pain-sub">分別轉達、主動跟催並彙整回覆</div></div></a>
+            <a href="index.html#bento" class="mega-pain-item"><div style="flex:1;"><div class="mega-pain-title">公司信箱重點細讀</div><div class="mega-pain-sub">串聯外部來信與內部交辦（Plus+）</div></div></a>
+          </div>
+        </div>
+        <div class="mega-col-divider">
+          <div class="mega-heading">依行業專頁</div>
+          <div class="mega-industry-list">
+            <a href="for-interior-design.html" class="mega-industry-link"><span>室內設計與工班</span><span>→</span></a>
+            <a href="for-interior-design.html?scene=realestate" class="mega-industry-link"><span>房仲與外勤業務</span><span>→</span></a>
+            <a href="for-interior-design.html?scene=clinic" class="mega-industry-link"><span>診所與連鎖門市</span><span>→</span></a>
+            <a href="for-interior-design.html?scene=family" class="mega-industry-link"><span>個人與家庭協調</span><span>→</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="mega-heading">買前客觀評估</div>
+          <div class="mega-eval-card">
+            <div>
+              <div class="mega-eval-title">團隊 AI 訂閱省錢試算</div>
+              <span class="mega-save-badge">最高省 75% 月費</span>
+              <p style="font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 18px;">
+                勾選團隊現有對話 AI 或語音工具，1 秒算出改用共用 Buddy 能省多少。
+              </p>
+            </div>
+            <a href="compare-vs-individual-ai.html" class="mega-eval-cta"><span>目前所在試算頁</span><span>✓</span></a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
+  <div id="mega-backdrop" class="mega-backdrop"></div>
 
-  <main style="padding:60px 0 84px;">
-    <div class="container" style="max-width:980px;">
-      <div style="margin-bottom:36px;">
-        <span class="mega-save-badge" style="margin-bottom:12px;">6 人滿編試算 · 省下約 75% 費用</span>
-        <h1 class="hero-title" style="font-size:clamp(30px, 3.6vw, 42px);">共用一位團隊 Buddy vs 各自買個人 AI 帳號</h1>
-        <p class="hero-subtitle" style="max-width:760px;margin-bottom:0;">
-          以下費用對照以 2026 年 12 月主流個人付費 AI 訂閱（約 US$20／折合台幣約 NT$650/人/月）為透明試算基準；實際省幅依團隊實際使用人數與所選方案而異。
+  <!-- ==================== FIRST-SCREEN INTERACTIVE SUBSCRIPTION SAVINGS CALCULATOR ==================== -->
+  <main style="padding:52px 0 88px;">
+    <div class="container">
+      <div style="max-width:860px;margin-bottom:32px;">
+        <div class="eyebrow-pill">買前客觀評估 · 誠實對標不灌水（2026/12 公開月費基準）</div>
+        <h1 class="hero-title" style="font-size:clamp(28px,3.1vw,38px);margin-bottom:12px;">
+          勾選團隊現有 AI 訂閱，算算每月能省多少
+        </h1>
+        <p class="hero-subtitle" style="max-width:740px;margin-bottom:0;">
+          僅列出<strong>與日常交辦、語音整理、跨人記憶真正重疊</strong>的工具（絕不亂列繪圖或寫程式軟體誇大價差），方便您客觀驗算。
         </p>
       </div>
 
-      <div style="background:var(--white);border:1px solid var(--line);border-radius:22px;padding:12px 24px 24px;box-shadow:var(--shadow-card);overflow-x:auto;">
-        <table class="quota-table" style="margin-top:8px;font-size:14px;">
+      <!-- Interactive Multi-Select Savings Calculator -->
+      <section class="calc-shell" aria-label="現有 AI 訂閱費用比較試算器">
+        <!-- Step 1: Select Current Subscribed Tools -->
+        <div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:15px;font-weight:800;">1. 勾選團隊目前有付費（或原本打算幫每人購買）的工具（可複選）：</span>
+            <span id="dedup-notice" style="font-size:12.5px;color:#5B6559;display:none;">已自動排除重複對話席次，僅以單一較高單價計費、不灌水</span>
+          </div>
+
+          <div class="tool-pills-grid">
+            <!-- Tool 1: Personal Chat AI -->
+            <label class="tool-check-card is-checked" id="tcard-personal">
+              <input type="checkbox" id="chk-personal" checked style="position:absolute;opacity:0;pointer-events:none;" />
+              <div class="tool-check-top">
+                <span style="font-size:15.5px;font-weight:800;">個人對話 AI 訂閱</span>
+                <span class="tool-box-indicator">✓</span>
+              </div>
+              <div style="font-size:13px;color:var(--muted);">如 ChatGPT Plus，帳號各自獨立、記憶不互通</div>
+              <div><span class="tool-price-tag">約 NT$650 / 人 / 月</span></div>
+            </label>
+
+            <!-- Tool 2: Per-Seat Team AI -->
+            <label class="tool-check-card" id="tcard-team">
+              <input type="checkbox" id="chk-team" style="position:absolute;opacity:0;pointer-events:none;" />
+              <div class="tool-check-top">
+                <span style="font-size:15.5px;font-weight:800;">企業按人頭計費 AI</span>
+                <span class="tool-box-indicator">✓</span>
+              </div>
+              <div style="font-size:13px;color:var(--muted);">如 ChatGPT Team，需另開介面按人頭計費</div>
+              <div><span class="tool-price-tag">約 NT$850 / 人 / 月</span></div>
+            </label>
+
+            <!-- Tool 3: Voice Transcription Tool -->
+            <label class="tool-check-card" id="tcard-voice">
+              <input type="checkbox" id="chk-voice" style="position:absolute;opacity:0;pointer-events:none;" />
+              <div class="tool-check-top">
+                <span style="font-size:15.5px;font-weight:800;">語音轉逐字稿工具</span>
+                <span class="tool-box-indicator">✓</span>
+              </div>
+              <div style="font-size:13px;color:var(--muted);">如 Tinrec 秒聽等工具，僅轉逐字稿、無跨日記憶</div>
+              <div><span class="tool-price-tag">約 NT$300 / 人 / 月</span></div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Step 2: Team Headcount Slider & 3-Segment Mailbox Selector -->
+        <div style="margin-top:28px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;">
+            <span style="font-size:15px;font-weight:800;">2. 拉動需要日常交辦與語音協作的團隊人數：</span>
+            <div class="mailbox-seg" role="group" aria-label="選擇員工工作信箱需求">
+              <span class="mailbox-seg-label">公司信箱需求：</span>
+              <button type="button" class="mailbox-seg-btn active" data-calc-mail="none">不需信箱</button>
+              <button type="button" class="mailbox-seg-btn" data-calc-mail="one">1 個信箱（Plus）</button>
+              <button type="button" class="mailbox-seg-btn" data-calc-mail="multi">2～5 個信箱（Business）</button>
+            </div>
+          </div>
+
+          <div class="slider-track-box" style="margin-bottom:10px;">
+            <div id="calc-bubble" class="slider-bubble" style="left:10%;">6 人</div>
+            <input type="range" id="calc-slider" class="team-range" min="1" max="51" value="6" aria-label="團隊使用人數" />
+          </div>
+        </div>
+
+        <!-- Step 3: Side-by-Side Cost & Value Comparison Output -->
+        <div class="calc-compare-grid">
+          <!-- Left: Current Per-Seat Spend -->
+          <div class="old-cost-panel">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">若按人頭各自訂閱所選工具</div>
+              <div style="display:flex;align-items:baseline;gap:8px;">
+                <span id="old-monthly" style="font-size:32px;font-weight:900;color:var(--muted);">NT$3,900</span>
+                <span style="font-size:14px;color:var(--muted);font-weight:700;">/ 月</span>
+              </div>
+              <div id="old-formula" style="font-size:13px;color:var(--muted);margin-top:6px;">
+                以 6 人 × 每人每月 NT$650 計算
+              </div>
+            </div>
+            <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);">
+              痛點：每人需各自切換不同 App，且對話記憶分散在個人帳號內無法自動兜齊分工。
+            </div>
+          </div>
+
+          <!-- Right: GroupKeep Shared Buddy Recommendation & Exact Savings -->
+          <div class="new-cost-panel">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+                <span id="gk-rec-name" style="font-size:15px;font-weight:800;">改用 GroupKeep · Buddy Go（最多 6 人共用）</span>
+                <span id="save-pill" style="background:var(--yellow);color:var(--ink);font-size:13.5px;font-weight:900;padding:4px 14px;border-radius:999px;">
+                  每月現省 NT$2,910（省 75%）
+                </span>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;">
+                <span id="gk-monthly" style="font-size:36px;font-weight:900;color:var(--ink);">NT$990</span>
+                <span style="font-size:15px;font-weight:700;color:var(--muted);">/ 月</span>
+                <span id="gk-per-person" style="background:var(--white);padding:3px 11px;border-radius:999px;font-size:13px;font-weight:800;border:1px solid #C5D4BE;">
+                  平均每人 NT$165
+                </span>
+              </div>
+
+              <div id="yearly-save-line" style="font-size:14px;font-weight:800;color:#2B4C2B;margin-top:8px;">
+                一年累計為團隊省下約 NT$34,920，且直接在 LINE / Telegram 共享工作脈絡
+              </div>
+            </div>
+
+            <div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+              <button type="button" onclick="openTrialModal()" class="btn btn-ink btn-sm" style="padding:11px 22px;font-size:15px;">首月 NT$0 免費開通</button>
+              <a href="#boundary-table" class="btn btn-outline btn-sm" style="background:var(--white);padding:11px 18px;font-size:14px;">
+                查看功能與邊界對照表 ↓
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Hybrid Pairing Toggle (Zero Overselling!) -->
+        <div class="honest-tip-bar">
+          <div>
+            <strong style="color:var(--ink);">實務最聰明配法建議：</strong>
+            <span id="honest-advice-text">若老闆或企劃需獨立撰寫長文，可保留 1 組個人 AI 帳號（+NT$650），其餘夥伴直接透過 LINE / Telegram 共用 Buddy，不必人人買帳號。</span>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--ink);cursor:pointer;white-space:nowrap;">
+            <input type="checkbox" id="keep-one-seat" />
+            <span>加計保留 1 組個人帳號 (+NT$650)</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Structured Factual Boundary Table (For Buyers & GEO AI Citations) -->
+      <h2 id="boundary-table" style="font-size:24px;font-weight:900;margin:0 0 18px;">功能覆蓋與不適用邊界一覽表</h2>
+      <div style="background:var(--white);border:1px solid var(--line);border-radius:24px;padding:26px 30px;box-shadow:var(--shadow-soft);overflow-x:auto;">
+        <table class="quota-table" style="margin-top:0;font-size:14.5px;">
           <thead>
             <tr>
-              <th style="width:20%;">比較維度</th>
-              <th style="width:26%;">各自買個人 AI 付費帳號</th>
-              <th style="width:22%;">單純語音轉字機器人</th>
-              <th style="width:32%;color:var(--ink);font-weight:900;">GroupKeep Buddy（團隊共用）</th>
+              <th style="width:20%;">評估維度</th>
+              <th style="width:26%;">各自買個人／企業對話 AI</th>
+              <th style="width:24%;">單純 LINE 語音轉字工具</th>
+              <th style="width:30%;color:var(--ink);background:var(--yellow-pale);border-radius:10px 10px 0 0;">GroupKeep Buddy（團隊共用）</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th>6 人團隊每月總費用</th>
-              <td>約 <strong>NT$3,900 / 月</strong>（約 NT$650 × 6 人）</td>
-              <td>免費～數百元（僅單次轉字）</td>
-              <td style="background:var(--yellow-pale);font-weight:700;"><strong>NT$990 / 月</strong>（Buddy Go 6 人共用，<strong>平均每人 NT$165，省下約 75%</strong>）</td>
+              <th>軟體安裝門檻</th>
+              <td>每人需另開專屬 App 並各自學習操作</td>
+              <td>僅限單次轉傳音檔</td>
+              <td style="background:#FFFDF2;"><strong>免裝新 App</strong>，直接在熟悉的 LINE 或 Telegram 裡口語交代</td>
             </tr>
             <tr>
-              <th>21 人團隊含公司信箱</th>
-              <td>約 NT$13,650+ / 月（或企業版按人頭計費）</td>
-              <td>無工作信箱與跨人協作能力</td>
-              <td style="background:var(--cream);font-weight:700;"><strong>NT$3,490 / 月</strong>（Buddy Plus 21 人共用，<strong>平均每人約 NT$166</strong>，含 1 個專屬工作信箱）</td>
-            </tr>
-            <tr>
-              <th>員工學習與安裝門檻</th>
-              <td>每位成員需各自管理帳號與切換工具</td>
-              <td>在通訊軟體內轉傳音檔即可</td>
-              <td><strong>免裝新 App</strong>，受邀成員直接在原本的 LINE 或 Telegram 口語交辦</td>
-            </tr>
-            <tr>
-              <th>跨成員工作記憶</th>
-              <td><strong>各自孤立</strong>（A 講過的事，B 的視窗不知道）</td>
+              <th>團隊工作記憶</th>
+              <td><strong>記憶孤島</strong>（A 講過的事 B 查不到）</td>
               <td><strong>無長期記憶</strong>（轉完逐字稿即結束）</td>
-              <td><strong>共用工作脈絡 ＋ 每晚 Dream 自動整理</strong>（且成員各自私聊原文嚴格隔離）</td>
+              <td style="background:#FFFDF2;"><strong>共用工作脈絡＋每晚自動歸檔</strong>，且各自私聊原文嚴格隔離不外流</td>
             </tr>
             <tr>
-              <th>公司員工信箱整合</th>
-              <td>依個別工具設定，多為個人信箱授權</td>
+              <th>公司信箱整合</th>
+              <td>需手動複製貼上信件往來</td>
               <td>不支援</td>
-              <td><strong>Plus 含 1 個信箱、Business 含最多 5 個信箱</strong>（獨立工作信箱，支援 10 組部門簽名檔）</td>
+              <td style="background:#FFFDF2;"><strong>Plus 含 1 個信箱、Business 最多 5 個信箱</strong>（每日自動細讀與草擬回信）</td>
             </tr>
             <tr>
-              <th>誠實邊界（誰適合哪種？）</th>
-              <td>適合需獨立寫程式、長文創作或外部 SaaS 串接的個人工作者</td>
-              <td>適合只需要一次性單純逐字稿的人</td>
-              <td>專注日常通訊交辦與信箱協作；<strong>明文不支援</strong> Slack、WhatsApp、軟體開發與外部 CRM/POS 直連</td>
+              <th>誠實不取代項目<br/><span style="font-weight:500;font-size:12px;">（不可退訂之工具）</span></th>
+              <td>適合需獨立寫程式（如 Cursor）、AI 繪圖（如 Midjourney）之專業席次</td>
+              <td>適合只需擷取外部會議室現場長錄音逐字稿者</td>
+              <td style="background:#FFFDF2;"><strong>不支援</strong> Slack、WhatsApp、AI 繪圖、程式開發與外部 <span class="nowrap">CRM/POS 直連</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-
-      <div style="margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--sage);border-radius:20px;padding:24px 28px;">
-        <div>
-          <div style="font-weight:900;font-size:18px;margin-bottom:4px;">先用首月 NT$0 免費試用確認團隊合不合用</div>
-          <div style="font-size:14px;color:var(--ink-soft);">綁卡僅預授權 NT$6 驗證並隨即取消不請款；第 2 個月起才計費，會員後台隨時可取消。</div>
-        </div>
-        <a href="index.html#plans" class="btn btn-ink btn-lg">前往拉動人數試算 →</a>
-      </div>
     </div>
   </main>
 
+  <!-- Onboarding Modal -->
+  <div id="trial-modal" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="margin:0;font-size:20px;font-weight:900;">選擇最順手的開通方式（首月 NT$0）</h3>
+        <button type="button" onclick="closeTrialModal()" style="background:none;border:none;font-size:20px;font-weight:700;">✕</button>
+      </div>
+      <div id="calc-modal-plan" style="display:inline-block;background:var(--yellow-pale);border:1px solid var(--yellow);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:800;margin-bottom:12px;">
+        已選方案：Buddy Go（首月 NT$0 · 第 2 個月起 NT$990/月）
+      </div>
+      <p style="font-size:14px;color:var(--muted);margin:0 0 18px;">
+        推薦先以 Telegram 免公務機 1 分鐘即刻開通體驗；正式進駐公司 LINE 再以公務機掃碼即可。驗證信用卡僅預授權 NT$6 並立即取消不請款；第 2 個月起才計費，後台隨時可取消。
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" onclick="closeTrialModal()" class="btn btn-outline btn-sm">稍後再看</button>
+        <a id="calc-checkout-link" href="https://groupkeep.ai/console/checkout?sku=go_monthly_v2&amp;lang=zh-TW&amp;flow=v7" class="btn btn-ink btn-sm">前往結帳與免費開通 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-toast" class="toast-msg" role="status" aria-live="polite"></div>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div><strong>玩鉐科技股份有限公司</strong> · 統一編號 82766299 · 臺中市西屯區市政北二路 238 號 10 樓之 1</div>
+      <div><strong>玩鉐科技股份有限公司</strong> · 統一編號 82766299</div>
       <div class="footer-links">
         <a href="index.html">返回首頁</a>
-        <a href="for-interior-design.html">行業應用專頁</a>
+        <a href="for-interior-design.html">室內設計方案</a>
         <a href="llms.txt">AI 規格檔 (llms.txt)</a>
-        <a href="mailto:service@groupkeep.ai">service@groupkeep.ai</a>
       </div>
     </div>
   </footer>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      const chkPersonal = document.getElementById('chk-personal');
+      const chkTeam = document.getElementById('chk-team');
+      const chkVoice = document.getElementById('chk-voice');
+      const slider = document.getElementById('calc-slider');
+      const bubble = document.getElementById('calc-bubble');
+      const mailBtns = document.querySelectorAll('[data-calc-mail]');
+      const keepOneChk = document.getElementById('keep-one-seat');
+      let mailMode = 'none';
+
+      const cards = [
+        { input: chkPersonal, card: document.getElementById('tcard-personal') },
+        { input: chkTeam, card: document.getElementById('tcard-team') },
+        { input: chkVoice, card: document.getElementById('tcard-voice') }
+      ];
+
+      function fmt(num) {
+        return 'NT$' + Math.round(num).toLocaleString('en-US');
+      }
+
+      function recalc() {
+        // Ensure at least one tool stays selected so comparison always makes sense
+        if (!chkPersonal.checked && !chkTeam.checked && !chkVoice.checked) {
+          chkPersonal.checked = true;
+        }
+
+        cards.forEach(({ input, card }) => {
+          card.classList.toggle('is-checked', input.checked);
+        });
+
+        const n = Number(slider.value);
+        const pct = ((n - 1) / 50) * 100;
+        slider.style.background = `linear-gradient(to right, #F5D847 0%, #F5D847 ${pct}%, #E5E3DA ${pct}%, #E5E3DA 100%)`;
+        bubble.textContent = `${n} 人`;
+        bubble.style.left = `calc(${pct}% + (${12 - pct * 0.24}px))`;
+
+        // Anti-inflation honest unit cost calculation:
+        // If both Personal AI ($650) and Team AI ($850) are checked, count max ($850) instead of $1500!
+        const bothChat = chkPersonal.checked && chkTeam.checked;
+        document.getElementById('dedup-notice').style.display = bothChat ? 'inline' : 'none';
+
+        let perSeatChat = 0;
+        const parts = [];
+        if (bothChat) {
+          perSeatChat = 850;
+          parts.push('對話 AI 以較高席次 $850 計');
+        } else if (chkTeam.checked) {
+          perSeatChat = 850;
+          parts.push('企業對話 AI $850');
+        } else if (chkPersonal.checked) {
+          perSeatChat = 650;
+          parts.push('個人對話 AI $650');
+        }
+
+        let perSeatVoice = 0;
+        if (chkVoice.checked) {
+          perSeatVoice = 300;
+          parts.push('語音轉字 $300');
+        }
+
+        const unitCost = perSeatChat + perSeatVoice;
+        const oldTotal = unitCost * n;
+
+        // Determine recommended GroupKeep plan using 3-segment mailbox mode
+        let planName = '';
+        let gkBase = 0;
+        let isBusiness = false;
+        let sku = 'go_monthly_v2';
+        let modalPlanLabel = 'Buddy Go（首月 NT$0 · 第 2 個月起 NT$990/月）';
+
+        if (mailMode === 'multi' || n > 21) {
+          planName = '改用 GroupKeep · Buddy Business（最多 51 人 · 2–5 個信箱）';
+          gkBase = 5999;
+          isBusiness = true;
+          sku = 'business_monthly_v1';
+          modalPlanLabel = 'Buddy Business（首月方案費 NT$0 · 第 2 個月起 NT$5,999/月，自有訂閱另計）';
+        } else if (mailMode === 'one' || n > 6) {
+          planName = '改用 GroupKeep · Buddy Plus（最多 21 人 · 含 1 個公司信箱）';
+          gkBase = 3490;
+          sku = 'plus_monthly_v2';
+          modalPlanLabel = 'Buddy Plus（首月 NT$0 · 第 2 個月起 NT$3,490/月）';
+        } else {
+          planName = '改用 GroupKeep · Buddy Go（最多 6 人共用）';
+          gkBase = 990;
+          sku = 'go_monthly_v2';
+          modalPlanLabel = 'Buddy Go（首月 NT$0 · 第 2 個月起 NT$990/月）';
+        }
+
+        document.getElementById('calc-modal-plan').textContent = '已選方案：' + modalPlanLabel;
+        document.getElementById('calc-checkout-link').href = `https://groupkeep.ai/console/checkout?sku=${sku}&lang=zh-TW&flow=v7`;
+
+        // Honest extra seat calculation:
+        // Business REQUIRES 1 own ChatGPT subscription (+$650 minimum)
+        const extraOwnSeat = (isBusiness || keepOneChk.checked) ? 650 : 0;
+        const newTotal = gkBase + extraOwnSeat;
+
+        if (isBusiness) {
+          document.getElementById('honest-advice-text').textContent =
+            'Buddy Business 需連接購買者自備的 ChatGPT 訂閱，上方金額已自動誠實加計 1 組個人訂閱費（+NT$650），絕不隱藏外部成本。';
+        } else {
+          document.getElementById('honest-advice-text').textContent =
+            '若老闆或企劃需獨立撰寫長文，可勾選右側「保留 1 組個人帳號（+NT$650）」，其餘夥伴直接用 LINE / Telegram 共用 Buddy。';
+        }
+
+        document.getElementById('old-monthly').textContent = fmt(oldTotal);
+        document.getElementById('old-formula').textContent =
+          `以 ${n} 人 × 每人每月 NT$${unitCost}（${parts.join('＋')}）計算`;
+
+        document.getElementById('gk-rec-name').textContent = planName + (extraOwnSeat ? ' ＋ 保留 1 組個人訂閱' : '');
+        document.getElementById('gk-monthly').textContent = fmt(newTotal);
+        document.getElementById('gk-per-person').textContent = `平均每人 NT$${Math.round(newTotal / n)}`;
+
+        const diff = oldTotal - newTotal;
+        const savePill = document.getElementById('save-pill');
+        const yearlyLine = document.getElementById('yearly-save-line');
+
+        if (diff > 0) {
+          const savePct = Math.round((diff / oldTotal) * 100);
+          savePill.textContent = `每月現省 ${fmt(diff)}（省 ${savePct}%）`;
+          savePill.style.background = '#F5D847';
+          yearlyLine.textContent = `一年累計為團隊省下 ${fmt(diff * 12)}，且免裝新 App、工作記憶直接互通`;
+        } else {
+          savePill.textContent = '1–2 人重度跨管道記憶與信箱整合方案';
+          savePill.style.background = '#DFE8D9';
+          yearlyLine.textContent = '人數越接近方案上限越划算；即使少人數也能獲得「語音轉待辦＋每晚 Dream 長期記憶＋私訊協作」整合價值';
+        }
+      }
+
+      cards.forEach(({ input }) => input.addEventListener('change', recalc));
+      slider.addEventListener('input', recalc);
+      mailBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mailMode = btn.getAttribute('data-calc-mail');
+          mailBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          recalc();
+        });
+      });
+      keepOneChk.addEventListener('change', recalc);
+
+      recalc();
+    })();
+  </script>
 </body>
 </html>
